@@ -30,7 +30,7 @@ Else → **BLOCK EXECUTION**
 
 Execution starts from:
 
-if name == "main":(line 116)
+if name == "__main__":(main.py line 116)
 
 
 The pipeline performs:
