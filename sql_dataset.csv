@@ -1,0 +1,16 @@
+sql,type,accuracy
+SELECT * FROM users;,simple,95
+"SELECT id, name FROM employees ORDER BY name;",simple,92
+SELECT * FROM products WHERE price > 100;,simple,90
+"SELECT dept, COUNT(*) FROM employees GROUP BY dept;",simple,88
+SELECT SUM(amount) FROM orders WHERE status = 'shipped';,simple,93
+SELECT AVG(salary) FROM employees WHERE age > 30;,simple,91
+"SELECT u.id, o.amount FROM users u JOIN orders o ON u.id = o.user_id;",join,80
+SELECT * FROM sales s INNER JOIN customers c ON s.cid = c.id;,join,78
+"SELECT u.name, o.amount FROM users u LEFT JOIN orders o ON u.id = o.uid;",join,75
+"SELECT p.name, c.name FROM products p JOIN categories c ON p.cat_id = c.id;",join,82
+"SELECT u.name, COUNT(o.id) FROM users u LEFT JOIN orders o ON u.id = o.uid GROUP BY u.name;",complex,65
+"SELECT a.id, SUM(t.amount) FROM accounts a JOIN transactions t ON a.id = t.acc_id GROUP BY a.id HAVING SUM(t.amount) > 1000;",complex,60
+"SELECT c.name, SUM(o.amount) FROM customers c JOIN orders o ON c.id = o.cid GROUP BY c.name ORDER BY SUM(o.amount) DESC;",complex,68
+"SELECT r.region, AVG(s.amount) FROM regions r JOIN sales s ON r.id = s.region_id GROUP BY r.region;",complex,62
+"SELECT d.name, COUNT(e.id) FROM departments d JOIN employees e ON d.id = e.dept_id GROUP BY d.name HAVING COUNT(e.id) > 5;",complex,58
